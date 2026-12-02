@@ -66,3 +66,18 @@ def main() -> None:
         continue
 
     history.append({"role": "user", "content": user_input})
+    console.print("[bold blue]Assistant:[/bold blue] ", end="")
+    try:
+        text = chat_completion(client, settings, history, stream=True)
+    except Exception as exc:
+        console.print(f"\n[red]Error: {exc}[/red]")
+        history.pop()
+        continue
+
+    if text:
+        history.append({"role": "assistant", "content": text})
+        console.print()
+        console.print(Panel(Markdown(text), border_style="blue"))
+
+if __name__ == "__main__":
+    main()
