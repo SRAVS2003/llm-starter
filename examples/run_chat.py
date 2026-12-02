@@ -43,3 +43,26 @@ def main() -> None:
     history: list[dict[str, str]] = [
         {"role": "system", "content": settings.system_prompt},
     ]
+    while True:
+    try:
+        user_input = console.input("[bold green]You:[/bold green] ").strip()
+    except (EOFError, KeyboardInterrupt):
+        console.print("\nBye!")
+        break
+
+    if not user_input:
+        continue
+
+    cmd = user_input.lower()
+    if cmd in ("/exit", "/quit"):
+        console.print("Bye!")
+        break
+    if cmd in ("/clear",):
+        history = [{"role": "system", "content": settings.system_prompt}]
+        console.print("[dim]Conversation cleared.[/dim]")
+        continue
+    if cmd == "/help":
+        console.print(HELP.strip())
+        continue
+
+    history.append({"role": "user", "content": user_input})
