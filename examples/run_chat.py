@@ -14,3 +14,32 @@ from src.client import build_client
 from src.config import get_settings
 
 console = Console()
+HELP = """
+Commands:
+  /exit, /quit  - leave the chat
+  /clear        - reset conversation
+  /help         - show this help
+"""
+
+
+def main() -> None:
+    settings = get_settings()
+    try:
+        client = build_client(settings)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        console.print("See README.md for setup.")
+        sys.exit(1)
+
+    console.print(
+        Panel(
+            f"Provider: [bold]{settings.provider}[/bold] | Model: [bold]{settings.model}[/bold]",
+            title="LLM Starter",
+            border_style="cyan",
+        )
+    )
+    console.print(HELP.strip())
+
+    history: list[dict[str, str]] = [
+        {"role": "system", "content": settings.system_prompt},
+    ]
