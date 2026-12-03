@@ -48,10 +48,10 @@ A small Python project to chat with a large language model from VS Code. It uses
 4. Run the chat:
 
    ```bash
-   python main.py
+   python examples/run_chat.py
    ```
 
-   Or press **F5** and choose **LLM Chat (main.py)**.
+   
 
 ## Use Ollama (free, local)
 
@@ -68,23 +68,23 @@ A small Python project to chat with a large language model from VS Code. It uses
    LLM_MODEL=llama3.2
    ```
 
-3. Run `python main.py` as above.
+3. Run `python examples/run_chat.py` as above.
 
 ## Project layout
 
 ```text
 llm-starter/
-├── main.py              # Interactive CLI
+├── main.py                  # Optional: local entry (if present)
 ├── src/
-│   ├── config.py        # Settings from .env
-│   ├── client.py        # OpenAI / Ollama client
-│   └── chat.py          # Chat completion helper
+│   ├── config.py            # Settings from .env
+│   ├── client.py            # OpenAI / Ollama client
+│   └── chat.py              # Chat completion helper
 ├── examples/
-│   └── one_shot.py      # Single API call demo
+│   ├── run_chat.py          # Interactive chat CLI (main entry for this repo)
+│   └── one_shot.py          # Single API call demo
 ├── requirements.txt
 ├── .env.example
-└── .vscode/
-    └── launch.json
+└── README.md
 ```
 
 ## Push to GitHub
